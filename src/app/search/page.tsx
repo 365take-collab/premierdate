@@ -13,6 +13,15 @@ import SkeletonCard from '@/components/SkeletonCard'
 import ErrorMessage from '@/components/ErrorMessage'
 import QuickRegisterForm from '@/components/QuickRegisterForm'
 import { useSession } from 'next-auth/react'
+import { 
+  Search, 
+  SlidersHorizontal, 
+  Crown, 
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+  X
+} from 'lucide-react'
 
 interface Restaurant {
   id: string
@@ -62,9 +71,10 @@ function SearchPageContent() {
     sideBySideSeats: false,
   })
   const [sortBy, setSortBy] = useState<SortOption>('default')
+  const [showMobileFilter, setShowMobileFilter] = useState(false)
 
   useEffect(() => {
-    setCurrentPage(1) // フィルター変更時は1ページ目にリセット
+    setCurrentPage(1)
   }, [filters, sortBy, searchParams])
 
   useEffect(() => {
@@ -107,48 +117,85 @@ function SearchPageContent() {
     return found?.label || priceRange
   }
 
+  const totalPages = Math.ceil(total / itemsPerPage)
+
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-[#0a0a0a] text-white">
       <Header />
 
       {/* 検索バーセクション */}
-      <div className="border-b border-gray-800 bg-gray-900 py-6">
-        <div className="container mx-auto px-4">
-          <SearchBar />
-          {/* 未ログインユーザー向け：簡単登録フォーム */}
+      <div className="border-b border-[#2a2a2a] bg-[#111111]">
+        <div className="container mx-auto px-4 py-6">
+          <div className="max-w-3xl mx-auto">
+            <SearchBar />
+          </div>
+          
+          {/* 未ログインユーザー向け登録誘導 */}
           {!session && (
-            <div className="mt-4 max-w-2xl mx-auto">
-              <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-4 border border-gray-700">
-                <p className="text-sm text-gray-300 mb-3 text-center">
-                  <span className="text-[#d70035] font-bold">🔒</span> プレミアム機能を使うには登録が必要です
-                </p>
-                <QuickRegisterForm />
+            <div className="mt-6 max-w-3xl mx-auto">
+              <div className="bg-gradient-to-r from-[#d4af37]/10 via-[#1a1a1a] to-[#d4af37]/10 backdrop-blur-sm rounded-xl p-5 border border-[#d4af37]/20">
+                <div className="flex items-start gap-4">
+                  <div className="hidden sm:flex w-10 h-10 rounded-full bg-[#d4af37]/20 items-center justify-center flex-shrink-0">
+                    <Crown className="w-5 h-5 text-[#d4af37]" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm text-white font-medium mb-3">
+                      プレミアム機能（ランキング・レビュー・デート特化情報）を使うには登録が必要です
+                    </p>
+                    <QuickRegisterForm />
+                  </div>
+                </div>
               </div>
             </div>
           )}
         </div>
       </div>
 
-      <main className="container mx-auto px-4 py-6 bg-black">
+      <main className="container mx-auto px-4 py-6">
         <div className="flex gap-6">
-          {/* 左サイドバー: フィルター */}
+          {/* 左サイドバー: フィルター（デスクトップ） */}
           <aside className="hidden lg:block w-64 flex-shrink-0">
-            <FilterSidebar filters={filters} onFilterChange={setFilters} />
+            <div className="sticky top-24">
+              <div className="flex items-center gap-2 mb-4">
+                <SlidersHorizontal className="w-4 h-4 text-[#d4af37]" />
+                <span className="font-medium">絞り込み</span>
+              </div>
+              <FilterSidebar filters={filters} onFilterChange={setFilters} />
+            </div>
           </aside>
 
           {/* メインコンテンツ */}
-          <div className="flex-1">
-            {/* ソート・件数表示 */}
-            <div className="flex justify-between items-center mb-6 pb-4 border-b border-gray-800">
-              <div className="text-gray-400 text-sm">
-                {loading ? (
-                  '検索中...'
-                ) : (
-                  <span className="font-medium text-white">
-                    全{total}件中 {Math.min((currentPage - 1) * itemsPerPage + 1, total)}-{Math.min(currentPage * itemsPerPage, total)}件を表示
-                  </span>
-                )}
+          <div className="flex-1 min-w-0">
+            {/* ヘッダー：件数・ソート・モバイルフィルター */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#2a2a2a]">
+              <div className="flex items-center gap-3">
+                {/* モバイルフィルターボタン */}
+                <button
+                  onClick={() => setShowMobileFilter(true)}
+                  className="lg:hidden flex items-center gap-2 px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg text-sm hover:border-[#d4af37]/50 transition-colors"
+                >
+                  <SlidersHorizontal className="w-4 h-4" />
+                  <span>絞り込み</span>
+                </button>
+
+                {/* 件数表示 */}
+                <div className="text-gray-400 text-sm">
+                  {loading ? (
+                    <span className="animate-pulse">検索中...</span>
+                  ) : (
+                    <>
+                      <span className="text-white font-bold">{total}</span>
+                      <span className="ml-1">件の店舗</span>
+                      {total > itemsPerPage && (
+                        <span className="text-gray-500 ml-2">
+                          ({(currentPage - 1) * itemsPerPage + 1}-{Math.min(currentPage * itemsPerPage, total)}件表示)
+                        </span>
+                      )}
+                    </>
+                  )}
+                </div>
               </div>
+
               <SortSelector value={sortBy} onChange={setSortBy} />
             </div>
 
@@ -156,21 +203,28 @@ function SearchPageContent() {
             {error ? (
               <ErrorMessage message={error} onRetry={fetchRestaurants} />
             ) : loading ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="bg-gray-900 rounded-lg overflow-hidden">
+                  <div key={i} className="bg-[#1a1a1a] rounded-xl overflow-hidden border border-[#2a2a2a]">
                     <SkeletonCard />
                   </div>
                 ))}
               </div>
             ) : restaurants.length === 0 ? (
-              <div className="bg-gray-900 rounded-lg p-12 text-center border border-gray-800">
-                <p className="text-gray-300 text-base mb-2 font-medium">
+              <div className="bg-[#1a1a1a] rounded-xl p-12 text-center border border-[#2a2a2a]">
+                <Search className="w-12 h-12 text-gray-600 mx-auto mb-4" />
+                <p className="text-white text-lg font-medium mb-2">
                   条件に一致する店舗が見つかりませんでした
                 </p>
-                <p className="text-gray-500 text-sm">
+                <p className="text-gray-500 text-sm mb-6">
                   検索条件を変更してお試しください
                 </p>
+                <button
+                  onClick={() => setFilters({ area: '', priceRange: '', purpose: '', sideBySideSeats: false })}
+                  className="px-6 py-2 bg-[#2a2a2a] hover:bg-[#333333] rounded-lg text-sm transition-colors"
+                >
+                  フィルターをリセット
+                </button>
               </div>
             ) : (
               <>
@@ -185,53 +239,71 @@ function SearchPageContent() {
                 </div>
 
                 {/* ページネーション */}
-                {total > itemsPerPage && (
-                  <div className="mt-8 flex justify-center items-center gap-2">
+                {totalPages > 1 && (
+                  <div className="mt-8 flex items-center justify-center gap-2">
                     <button
                       onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1 || loading}
-                      className="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                      className="p-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg text-white hover:bg-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed transition"
                     >
-                      前へ
+                      <ChevronLeft className="w-5 h-5" />
                     </button>
-                    
-                    {Array.from({ length: Math.min(5, Math.ceil(total / itemsPerPage)) }, (_, i) => {
-                      const totalPages = Math.ceil(total / itemsPerPage)
-                      let pageNum: number
-                      
-                      if (totalPages <= 5) {
-                        pageNum = i + 1
-                      } else if (currentPage <= 3) {
-                        pageNum = i + 1
-                      } else if (currentPage >= totalPages - 2) {
-                        pageNum = totalPages - 4 + i
-                      } else {
-                        pageNum = currentPage - 2 + i
-                      }
-                      
-                      return (
-                        <button
-                          key={pageNum}
-                          onClick={() => setCurrentPage(pageNum)}
-                          disabled={loading}
-                          className={`px-4 py-2 rounded-md transition ${
-                            currentPage === pageNum
-                              ? 'bg-[#d70035] text-white font-bold'
-                              : 'bg-gray-900 border border-gray-700 text-white hover:bg-gray-800'
-                          } disabled:opacity-50 disabled:cursor-not-allowed`}
-                        >
-                          {pageNum}
-                        </button>
-                      )
-                    })}
-                    
+
+                    <div className="flex items-center gap-1">
+                      {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                        let pageNum: number
+                        if (totalPages <= 5) {
+                          pageNum = i + 1
+                        } else if (currentPage <= 3) {
+                          pageNum = i + 1
+                        } else if (currentPage >= totalPages - 2) {
+                          pageNum = totalPages - 4 + i
+                        } else {
+                          pageNum = currentPage - 2 + i
+                        }
+                        
+                        return (
+                          <button
+                            key={pageNum}
+                            onClick={() => setCurrentPage(pageNum)}
+                            disabled={loading}
+                            className={`min-w-[40px] h-10 rounded-lg transition font-medium ${
+                              currentPage === pageNum
+                                ? 'bg-[#d4af37] text-[#0a0a0a]'
+                                : 'bg-[#1a1a1a] border border-[#2a2a2a] text-white hover:bg-[#2a2a2a]'
+                            } disabled:opacity-50 disabled:cursor-not-allowed`}
+                          >
+                            {pageNum}
+                          </button>
+                        )
+                      })}
+                    </div>
+
                     <button
-                      onClick={() => setCurrentPage(Math.min(Math.ceil(total / itemsPerPage), currentPage + 1))}
-                      disabled={currentPage >= Math.ceil(total / itemsPerPage) || loading}
-                      className="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                      onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                      disabled={currentPage >= totalPages || loading}
+                      className="p-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg text-white hover:bg-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed transition"
                     >
-                      次へ
+                      <ChevronRight className="w-5 h-5" />
                     </button>
+                  </div>
+                )}
+
+                {/* プレミアム誘導（検索結果下部） */}
+                {!session && restaurants.length > 0 && (
+                  <div className="mt-8 bg-gradient-to-br from-[#1a1a1a] to-[#111111] rounded-xl p-6 border border-[#2a2a2a] text-center">
+                    <Sparkles className="w-8 h-8 text-[#d4af37] mx-auto mb-3" />
+                    <h3 className="text-lg font-bold mb-2">もっと詳しい情報を見る</h3>
+                    <p className="text-gray-400 text-sm mb-4">
+                      プレミアムプランで横並び席・客層・ホテル距離などのデート特化情報を確認できます
+                    </p>
+                    <Link
+                      href="/subscription"
+                      className="inline-flex items-center gap-2 btn-premium"
+                    >
+                      <Crown className="w-4 h-4" />
+                      7日間無料で試す
+                    </Link>
                   </div>
                 )}
               </>
@@ -239,6 +311,38 @@ function SearchPageContent() {
           </div>
         </div>
       </main>
+
+      {/* モバイルフィルターモーダル */}
+      {showMobileFilter && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div 
+            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            onClick={() => setShowMobileFilter(false)}
+          />
+          <div className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-[#111111] border-l border-[#2a2a2a] overflow-y-auto animate-fade-in">
+            <div className="sticky top-0 bg-[#111111] border-b border-[#2a2a2a] p-4 flex items-center justify-between">
+              <h2 className="font-bold text-lg">絞り込み</h2>
+              <button
+                onClick={() => setShowMobileFilter(false)}
+                className="p-2 hover:bg-[#2a2a2a] rounded-lg transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-4">
+              <FilterSidebar filters={filters} onFilterChange={setFilters} />
+            </div>
+            <div className="sticky bottom-0 bg-[#111111] border-t border-[#2a2a2a] p-4">
+              <button
+                onClick={() => setShowMobileFilter(false)}
+                className="w-full btn-premium py-3"
+              >
+                検索結果を見る ({total}件)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -246,7 +350,7 @@ function SearchPageContent() {
 export default function SearchPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-[#0a0a0a] text-white">
         <Header />
         <main className="container mx-auto px-4 py-20">
           <div className="text-center">

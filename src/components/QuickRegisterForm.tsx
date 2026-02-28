@@ -58,7 +58,7 @@ export default function QuickRegisterForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="bg-[#d70035] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#b8002e] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+          className="bg-[#c9a050] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#a88940] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
         >
           {isLoading ? '送信中...' : '無料で始める'}
         </button>

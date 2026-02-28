@@ -124,7 +124,14 @@ export async function POST(request: NextRequest) {
           // 開発環境では、署名チェックをスキップ
           if (!isDevelopment) {
             // 本番環境では、HMAC署名の検証を厳密に行う
-            const secret = process.env.UTAGE_TOKEN_SECRET || 'your-secret-key'
+            let secret = process.env.UTAGE_TOKEN_SECRET
+            if (!secret) {
+              console.error('UTAGE_TOKEN_SECRET is not set in production')
+              return NextResponse.json(
+                { error: 'Authentication failed' },
+                { status: 500 }
+              )
+            }
             const expectedSignature = crypto
               .createHmac('sha256', secret)
               .update(parsed.data)
@@ -145,6 +152,13 @@ export async function POST(request: NextRequest) {
           tokenData = JSON.parse(parsed.data)
         } else {
           // 形式2: { email: "...", timestamp: ... } 形式（開発環境用の簡易形式）
+          if (!isDevelopment) {
+            console.warn('Unsigned token format rejected in production:', maskEmail(email))
+            return NextResponse.json(
+              { error: 'Authentication failed' },
+              { status: 401 }
+            )
+          }
           tokenData = parsed
         }
       } catch (parseError) {

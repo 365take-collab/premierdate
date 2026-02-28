@@ -3,18 +3,32 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { Heart } from 'lucide-react'
 
 interface FavoriteButtonProps {
   restaurantId: string
   className?: string
+  size?: 'sm' | 'md' | 'lg'
 }
 
-export default function FavoriteButton({ restaurantId, className = '' }: FavoriteButtonProps) {
+export default function FavoriteButton({ restaurantId, className = '', size = 'md' }: FavoriteButtonProps) {
   const { data: session } = useSession()
   const router = useRouter()
   const [isFavorite, setIsFavorite] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [isChecking, setIsChecking] = useState(true)
+
+  const sizeClasses = {
+    sm: 'w-8 h-8',
+    md: 'w-10 h-10',
+    lg: 'w-12 h-12',
+  }
+
+  const iconSizes = {
+    sm: 'w-4 h-4',
+    md: 'w-5 h-5',
+    lg: 'w-6 h-6',
+  }
 
   useEffect(() => {
     if (session && restaurantId) {
@@ -43,7 +57,10 @@ export default function FavoriteButton({ restaurantId, className = '' }: Favorit
     }
   }
 
-  const handleToggleFavorite = async () => {
+  const handleToggleFavorite = async (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+
     if (!session) {
       router.push('/login')
       return
@@ -53,7 +70,6 @@ export default function FavoriteButton({ restaurantId, className = '' }: Favorit
 
     try {
       if (isFavorite) {
-        // お気に入りから削除
         const response = await fetch(`/api/favorites?restaurantId=${restaurantId}`, {
           method: 'DELETE',
         })
@@ -65,7 +81,6 @@ export default function FavoriteButton({ restaurantId, className = '' }: Favorit
           alert(data.error || 'お気に入りの削除に失敗しました')
         }
       } else {
-        // お気に入りに追加
         const response = await fetch('/api/favorites', {
           method: 'POST',
           headers: {
@@ -79,7 +94,6 @@ export default function FavoriteButton({ restaurantId, className = '' }: Favorit
         } else {
           const data = await response.json()
           if (data.upgradeRequired) {
-            // アップグレードが必要な場合の特別な処理
             if (confirm(`${data.error}\n\nプレミアムプランのページに移動しますか？`)) {
               window.location.href = '/subscription'
             }
@@ -100,21 +114,9 @@ export default function FavoriteButton({ restaurantId, className = '' }: Favorit
     return (
       <button
         disabled
-        className={`${className} opacity-50 cursor-not-allowed`}
+        className={`${sizeClasses[size]} flex items-center justify-center rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] opacity-50 cursor-not-allowed ${className}`}
       >
-        <svg
-          className="w-5 h-5 text-gray-400"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-          />
-        </svg>
+        <Heart className={`${iconSizes[size]} text-gray-500`} />
       </button>
     )
   }
@@ -123,27 +125,17 @@ export default function FavoriteButton({ restaurantId, className = '' }: Favorit
     <button
       onClick={handleToggleFavorite}
       disabled={isLoading}
-      className={`${className} transition-colors ${
+      className={`${sizeClasses[size]} flex items-center justify-center rounded-lg transition-all ${
         isFavorite
-          ? 'text-red-500 hover:text-red-400'
-          : 'text-gray-400 hover:text-red-500'
-      } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+          ? 'bg-[#c9787c]/20 border border-[#c9787c]/30 text-[#c9787c] hover:bg-[#c9787c]/30'
+          : 'bg-[#1a1a1a] border border-[#2a2a2a] text-gray-400 hover:text-[#c9787c] hover:border-[#c9787c]/30'
+      } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
       title={isFavorite ? 'お気に入りから削除' : 'お気に入りに追加'}
     >
-      <svg
-        className="w-5 h-5"
+      <Heart 
+        className={`${iconSizes[size]} transition-transform ${isFavorite ? 'scale-110' : ''}`}
         fill={isFavorite ? 'currentColor' : 'none'}
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-        />
-      </svg>
+      />
     </button>
   )
 }
-

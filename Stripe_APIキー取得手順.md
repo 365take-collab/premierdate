@@ -19,7 +19,7 @@ Stripe DashboardでAPIキーを取得する手順です。
 1. 「**公開可能キー**」セクションを確認
 2. 「**公開可能キー**」の右側にある「**表示**」または「**コピー**」ボタンをクリック
 3. `pk_test_...` で始まるキーをコピー
-   - 例: `pk_test_51AbCdEfGhIjKlMnOpQrStUvWxYz1234567890abcdefghijklmnopqrstuvwxyz`
+   - 例: `pk_test_REDACTED`
 
 **このキーを `.env` ファイルの `STRIPE_PUBLISHABLE_KEY` に設定します**
 
@@ -31,7 +31,7 @@ Stripe DashboardでAPIキーを取得する手順です。
 2. 「**シークレットキー**」の右側にある「**表示**」または「**コピー**」ボタンをクリック
 3. セキュリティのため、確認画面が表示される場合があります
 4. `sk_test_...` で始まるキーをコピー
-   - 例: `sk_test_51AbCdEfGhIjKlMnOpQrStUvWxYz1234567890abcdefghijklmnopqrstuvwxyz`
+   - 例: `sk_test_REDACTED`
 
 **⚠️ 重要**: シークレットキーは絶対に公開しないでください！
 
@@ -111,9 +111,9 @@ STRIPE_PRICE_ID_YEARLY=price_ここに年額プランの価格IDを貼り付け
 
 **例**:
 ```env
-STRIPE_SECRET_KEY=sk_test_51AbCdEfGhIjKlMnOpQrStUvWxYz1234567890abcdefghijklmnopqrstuvwxyz
-STRIPE_PUBLISHABLE_KEY=pk_test_51AbCdEfGhIjKlMnOpQrStUvWxYz1234567890abcdefghijklmnopqrstuvwxyz
-STRIPE_WEBHOOK_SECRET=whsec_1234567890abcdefghijklmnopqrstuvwxyz
+STRIPE_SECRET_KEY=sk_test_REDACTED
+STRIPE_PUBLISHABLE_KEY=pk_test_REDACTED
+STRIPE_WEBHOOK_SECRET=whsec_REDACTED
 STRIPE_PRICE_ID_MONTHLY=price_1AbCdEfGhIjKlMnOpQrStUv
 STRIPE_PRICE_ID_YEARLY=price_1XyZaBcDeFgHiJkLmNoPqRsTu
 ```

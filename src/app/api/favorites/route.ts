@@ -45,27 +45,33 @@ export async function GET(request: NextRequest) {
       },
     })
 
-    // 平均評価を計算して追加
-    const favoritesWithRating = await Promise.all(
-      favorites.map(async (favorite) => {
-        const avgRating = await prisma.reviews.aggregate({
-          where: {
-            restaurant_id: favorite.restaurants.id,
-            is_premium_only: false,
-          },
-          _avg: {
-            rating: true,
-          },
-        })
-        return {
-          ...favorite,
-          restaurants: {
-            ...favorite.restaurants,
-            avgRating: avgRating._avg.rating || 0,
-          },
-        }
+    // 平均評価を一括取得（N+1回避）
+    const restaurantIds = favorites.map((favorite) => favorite.restaurants.id)
+    const avgRatingMap = new Map<string, number>()
+    if (restaurantIds.length > 0) {
+      const avgRatings = await prisma.reviews.groupBy({
+        by: ['restaurant_id'],
+        where: {
+          restaurant_id: { in: restaurantIds },
+          is_premium_only: false,
+        },
+        _avg: {
+          rating: true,
+        },
       })
-    )
+
+      avgRatings.forEach((avg) => {
+        avgRatingMap.set(avg.restaurant_id, avg._avg.rating || 0)
+      })
+    }
+
+    const favoritesWithRating = favorites.map((favorite) => ({
+      ...favorite,
+      restaurants: {
+        ...favorite.restaurants,
+        avgRating: avgRatingMap.get(favorite.restaurants.id) || 0,
+      },
+    }))
 
     return NextResponse.json({ favorites: favoritesWithRating }, { status: 200 })
   } catch (error) {

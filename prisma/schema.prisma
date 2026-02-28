@@ -123,24 +123,26 @@ model sessions {
 }
 
 model users {
-  id                      String         @id
+  id                      String                  @id
   name                    String?
-  email                   String         @unique
+  email                   String                  @unique
   email_verified          DateTime?
   image                   String?
   password                String?
-  plan_type               PlanType       @default(FREE)
+  plan_type               PlanType                @default(FREE)
   subscription_start_date DateTime?
   subscription_end_date   DateTime?
-  stripe_customer_id      String?        @unique
-  stripe_subscription_id  String?        @unique
-  created_at              DateTime       @default(now())
+  stripe_customer_id      String?                 @unique
+  stripe_subscription_id  String?                 @unique
+  created_at              DateTime                @default(now())
   updated_at              DateTime
   accounts                accounts[]
   date_courses            date_courses[]
   favorites               favorites[]
   reviews                 reviews[]
   sessions                sessions[]
+  saved_rankings          saved_rankings[]
+  ranking_notifications   ranking_notifications[]
 }
 
 model verification_tokens {
@@ -149,6 +151,37 @@ model verification_tokens {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+model saved_rankings {
+  id             String   @id
+  user_id        String
+  name           String
+  ranking_type   String // 'purpose', 'area', 'price'
+  filter_value   String // 選択したフィルター値
+  sort_order     String // 'rating', 'reviews', 'newest'
+  restaurant_ids String[] // ランキング時の店舗IDリスト（順序保持）
+  created_at     DateTime @default(now())
+  updated_at     DateTime
+  users          users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+}
+
+model ranking_notifications {
+  id                String    @id
+  user_id           String
+  ranking_type      String // 'purpose', 'area', 'price'
+  filter_value      String // 監視するフィルター値
+  notification_type String // 'ranking_change', 'new_entry', 'top3_change'
+  is_enabled        Boolean   @default(true)
+  last_notified_at  DateTime?
+  created_at        DateTime  @default(now())
+  updated_at        DateTime
+  users             users     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, ranking_type, filter_value, notification_type])
+  @@index([user_id])
 }
 
 enum PlanType {

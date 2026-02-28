@@ -12,12 +12,12 @@ export default function LegalPage() {
         <div className="space-y-8 text-gray-300">
           <section>
             <h2 className="text-2xl font-bold mb-4 text-white">事業者名</h2>
-            <p className="text-gray-400">プレミアデート運営事務局（個人事業主・川村健志）</p>
+            <p className="text-gray-400">プレミアデート運営事務局（川村健志）</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4 text-white">所在地</h2>
-            <p className="text-gray-400">〒160-0022<br />東京都新宿区新宿1-36-2<br />新宿第七葉山ビル（METSオフィス新宿御苑）</p>
+            <p className="text-gray-400">〒160-0022<br />東京都新宿区新宿1-36-2<br />新宿第七葉山ビル</p>
           </section>
 
           <section>

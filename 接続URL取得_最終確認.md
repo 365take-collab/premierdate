@@ -44,7 +44,7 @@ postgresql://postgres:[PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres
 
 1. **「Direct connection」を選択する**（「Connection pooling」ではない）
 2. 表示される接続URL全体をコピーする
-3. `[PASSWORD]` や `[YOUR-PASSWORD]` というプレースホルダーが含まれている場合は、実際のパスワード `dateguide202512` に置き換える
+3. `[PASSWORD]` や `[YOUR-PASSWORD]` というプレースホルダーが含まれている場合は、実際のパスワード `[YOUR-PASSWORD]` に置き換える
 
 ---
 

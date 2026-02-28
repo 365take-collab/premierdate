@@ -30,11 +30,11 @@ export default function AboutPage() {
               <dl className="space-y-4">
                 <div>
                   <dt className="text-white font-semibold mb-1">事業者名</dt>
-                  <dd className="text-gray-400">プレミアデート運営事務局（個人事業主・川村健志）</dd>
+                  <dd className="text-gray-400">プレミアデート運営事務局（川村健志）</dd>
                 </div>
                 <div>
                   <dt className="text-white font-semibold mb-1">所在地</dt>
-                  <dd className="text-gray-400">〒160-0022<br />東京都新宿区新宿1-36-2<br />新宿第七葉山ビル（METSオフィス新宿御苑）</dd>
+                  <dd className="text-gray-400">〒160-0022<br />東京都新宿区新宿1-36-2<br />新宿第七葉山ビル</dd>
                 </div>
                 <div>
                   <dt className="text-white font-semibold mb-1">電話番号</dt>

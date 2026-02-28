@@ -2,7 +2,18 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import FavoriteButton from './FavoriteButton'
+import { 
+  MapPin, 
+  Star, 
+  Users, 
+  Heart, 
+  Clock, 
+  Crown,
+  Lock,
+  ChevronRight
+} from 'lucide-react'
 
 interface RestaurantCardProps {
   restaurant: {
@@ -11,6 +22,9 @@ interface RestaurantCardProps {
     area: string
     price_range: string
     image_url: string | null
+    side_by_side_seats?: boolean
+    customer_segment?: string | null
+    hotel_distance_walk?: number | null
     restaurant_purposes?: Array<{
       purpose_categories: {
         name: string
@@ -30,9 +44,10 @@ interface RestaurantCardProps {
   }
   rank?: number
   getPriceRangeLabel: (priceRange: string) => string
+  compact?: boolean
 }
 
-export default function RestaurantCard({ restaurant, rank, getPriceRangeLabel }: RestaurantCardProps) {
+export default function RestaurantCard({ restaurant, rank, getPriceRangeLabel, compact = false }: RestaurantCardProps) {
   const [userPlan, setUserPlan] = useState<'FREE' | 'PREMIUM_MONTHLY' | 'PREMIUM_YEARLY' | null>(null)
   const isPremium = userPlan === 'PREMIUM_MONTHLY' || userPlan === 'PREMIUM_YEARLY' || restaurant.isPremiumUser
 
@@ -54,80 +69,89 @@ export default function RestaurantCard({ restaurant, rank, getPriceRangeLabel }:
       setUserPlan('FREE')
     }
   }
+
+  const purposes = restaurant.restaurant_purposes || restaurant.restaurantPurposes || []
+
   return (
     <Link
       href={`/restaurants/${restaurant.id}`}
-      className="group bg-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 block border border-gray-800 hover:border-[#d70035]"
+      className="group block bg-[#1a1a1a] rounded-xl overflow-hidden border border-[#2a2a2a] hover:border-[#d4af37]/50 transition-all duration-300 hover:shadow-[0_8px_40px_rgba(212,175,55,0.1)]"
     >
-      <div className="flex gap-4 p-4">
+      <div className={`flex ${compact ? 'gap-3 p-3' : 'gap-4 p-4'}`}>
         {/* 画像 */}
-        <div className="relative w-32 h-32 flex-shrink-0 bg-gray-800 overflow-hidden rounded">
+        <div className={`relative ${compact ? 'w-24 h-24' : 'w-32 h-32 md:w-36 md:h-36'} flex-shrink-0 bg-[#111111] overflow-hidden rounded-lg`}>
           {restaurant.image_url ? (
-            <img
+            <Image
               src={restaurant.image_url}
               alt={restaurant.name}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              fill
+              sizes="(max-width: 768px) 128px, 144px"
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              unoptimized
             />
           ) : (
-            <div className="w-full h-full bg-gray-800 flex items-center justify-center text-gray-600">
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
+            <div className="w-full h-full bg-[#111111] flex items-center justify-center text-[#333333]">
+              <MapPin className="w-8 h-8" />
             </div>
           )}
-          {/* ランキング表示 */}
+          
+          {/* ランキングバッジ */}
           {rank !== undefined && rank <= 3 && (
-            <div className="absolute top-2 left-2 bg-[#d70035] text-white font-bold px-2 py-1 rounded text-xs">
+            <div className={`absolute top-2 left-2 ${
+              rank === 1 ? 'rank-badge rank-1' :
+              rank === 2 ? 'rank-badge rank-2' :
+              'rank-badge rank-3'
+            }`}>
+              {rank}
+            </div>
+          )}
+          {rank !== undefined && rank > 3 && (
+            <div className="absolute top-2 left-2 bg-[#1a1a1a]/80 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded">
               {rank}位
             </div>
           )}
         </div>
 
         {/* 店舗情報 */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-start justify-between mb-2">
-            <h3 className="font-bold text-lg text-white line-clamp-1 group-hover:text-[#d70035] transition-colors">
+        <div className="flex-1 min-w-0 flex flex-col">
+          {/* ヘッダー */}
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <h3 className={`font-bold text-white line-clamp-1 group-hover:text-[#d4af37] transition-colors ${compact ? 'text-base' : 'text-lg'}`}>
               {restaurant.name}
             </h3>
-            <div className="ml-2 flex-shrink-0" onClick={(e) => e.preventDefault()}>
-              <FavoriteButton restaurantId={restaurant.id} />
+            <div className="flex-shrink-0" onClick={(e) => e.preventDefault()}>
+              <FavoriteButton restaurantId={restaurant.id} size={compact ? 'sm' : 'md'} />
             </div>
           </div>
-          
-          {/* エリア・価格帯（無料でも表示） */}
-          <div className="text-gray-400 text-sm mb-2">
+
+          {/* エリア・価格帯 */}
+          <div className="flex items-center gap-2 text-gray-400 text-sm mb-2">
+            <MapPin className="w-3.5 h-3.5" />
             <span>{restaurant.area}</span>
-            <span className="mx-2">·</span>
+            <span className="text-[#2a2a2a]">·</span>
             <span>{getPriceRangeLabel(restaurant.price_range)}</span>
           </div>
 
-          {/* 評価・レビュー数（無料でも表示 - 食べログが無料で提供している情報） */}
-          {restaurant.avgRating !== undefined ? (
-            <div className="flex items-center gap-3 mb-2">
-              <div className="flex items-center gap-1">
-                <span className="text-[#ff6b35] text-lg">★</span>
-                <span className="text-white font-bold text-base">
-                  {restaurant.avgRating.toFixed(1)}
-                </span>
+          {/* 評価・レビュー */}
+          <div className="flex items-center gap-3 mb-3">
+            {restaurant.avgRating !== undefined && restaurant.avgRating > 0 ? (
+              <div className="flex items-center gap-1.5">
+                <Star className="w-4 h-4 fill-[#d4af37] text-[#d4af37]" />
+                <span className="text-white font-bold">{restaurant.avgRating.toFixed(1)}</span>
               </div>
-              <span className="text-gray-400 text-sm">
-                レビュー{restaurant._count.reviews}件
-              </span>
-            </div>
-          ) : (
-            <div className="text-gray-500 text-sm mb-2">
-              レビュー {restaurant._count.reviews}件
-            </div>
-          )}
+            ) : null}
+            <span className="text-gray-500 text-sm">
+              {restaurant._count.reviews > 0 ? `${restaurant._count.reviews}件のレビュー` : 'レビューなし'}
+            </span>
+          </div>
 
-          {/* 用途タグ（無料でも表示 - 食べログが無料で提供しているカテゴリ情報） */}
-          {(restaurant.restaurant_purposes || restaurant.restaurantPurposes) && 
-           (restaurant.restaurant_purposes || restaurant.restaurantPurposes || []).length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-2">
-              {(restaurant.restaurant_purposes || restaurant.restaurantPurposes || []).slice(0, 3).map((rp, idx) => (
+          {/* 用途タグ */}
+          {purposes.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-3">
+              {purposes.slice(0, 3).map((rp, idx) => (
                 <span
                   key={idx}
-                  className="bg-gray-800 text-gray-300 px-2 py-1 rounded text-xs border border-gray-700"
+                  className="tag tag-gold text-[10px]"
                 >
                   {(rp as any).purpose_categories?.name || (rp as any).purposeCategory?.name || ''}
                 </span>
@@ -135,27 +159,46 @@ export default function RestaurantCard({ restaurant, rank, getPriceRangeLabel }:
             </div>
           )}
 
-          {/* デート特化情報は有料（課金を促すメッセージ） */}
-          {!isPremium && (
-            <div className="mt-3 pt-3 border-t border-gray-800">
-              <div className="bg-gradient-to-r from-[#d70035]/20 to-[#d70035]/10 border border-[#d70035]/30 rounded-lg p-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs text-gray-300 mb-1">
-                      <span className="text-[#d70035] font-bold">🔒</span> デート特化情報（横並び席・客層・デート後の帰宅時間など）を見るには
-                    </p>
-                    <p className="text-xs text-[#d70035] font-bold">
-                      プレミアムプランが必要です
-                    </p>
-                  </div>
-                  <Link
-                    href="/subscription"
-                    onClick={(e) => e.stopPropagation()}
-                    className="ml-3 bg-[#d70035] text-white px-3 py-1.5 rounded text-xs font-bold hover:bg-[#b8002e] transition whitespace-nowrap"
-                  >
-                    今すぐ登録
-                  </Link>
+          {/* デート特化情報（プレミアム） or アップグレード誘導 */}
+          {isPremium ? (
+            <div className="flex items-center gap-4 text-xs text-gray-400 mt-auto pt-2 border-t border-[#2a2a2a]">
+              {restaurant.side_by_side_seats !== undefined && (
+                <div className="flex items-center gap-1.5">
+                  <Heart className="w-3.5 h-3.5 text-[#c9787c]" />
+                  <span>{restaurant.side_by_side_seats ? '横並び席あり' : '横並び席なし'}</span>
                 </div>
+              )}
+              {restaurant.customer_segment && (
+                <div className="flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-[#d4af37]" />
+                  <span>{restaurant.customer_segment}</span>
+                </div>
+              )}
+              {restaurant.hotel_distance_walk && (
+                <div className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
+                  <span>徒歩{restaurant.hotel_distance_walk}分</span>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="mt-auto pt-2">
+              <div className="flex items-center justify-between bg-gradient-to-r from-[#d4af37]/10 to-transparent border border-[#d4af37]/20 rounded-lg px-3 py-2">
+                <div className="flex items-center gap-2">
+                  <Lock className="w-3.5 h-3.5 text-[#d4af37]" />
+                  <span className="text-xs text-gray-300">
+                    デート特化情報を見る
+                  </span>
+                </div>
+                <Link
+                  href="/subscription"
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex items-center gap-1 text-xs font-bold text-[#d4af37] hover:text-[#e8c547] transition-colors"
+                >
+                  <Crown className="w-3.5 h-3.5" />
+                  <span>PRO</span>
+                  <ChevronRight className="w-3 h-3" />
+                </Link>
               </div>
             </div>
           )}
@@ -164,4 +207,3 @@ export default function RestaurantCard({ restaurant, rank, getPriceRangeLabel }:
     </Link>
   )
 }
-

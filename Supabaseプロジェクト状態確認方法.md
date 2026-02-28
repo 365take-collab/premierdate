@@ -94,7 +94,7 @@ postgresql://postgres:[PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres
 
 現在の設定では:
 ```
-postgresql://postgres:dateguide202512@db.alnqctmakkhlzwezfibj.supabase.co:5432/postgres
+postgresql://postgres:[YOUR-PASSWORD]@db.alnqctmakkhlzwezfibj.supabase.co:5432/postgres
 ```
 
 このURLが表示されるURIと一致しているか確認してください。

@@ -23,7 +23,7 @@
 
 ### 1. 公開可能キー（Publishable Key）✅ 取得済み
 ```
-pk_live_51SfDvu3F2rtCunnn73g16PUgn6alBGfiwH9WAGXDlsmkGMQ6Zb3i9NPg5T7isZl5nvgdKC9wB3cbeDwSQfADnosb00Xu2ndgsb
+pk_live_REDACTED
 ```
 
 ### 2. シークレットキー（Secret Key）❌ 未取得
@@ -50,7 +50,7 @@ pk_live_51SfDvu3F2rtCunnn73g16PUgn6alBGfiwH9WAGXDlsmkGMQ6Zb3i9NPg5T7isZl5nvgdKC9
 ```env
 # Stripe API Keys（本番モード）
 STRIPE_SECRET_KEY=sk_live_ここにシークレットキーを貼り付け
-STRIPE_PUBLISHABLE_KEY=pk_live_51SfDvu3F2rtCunnn73g16PUgn6alBGfiwH9WAGXDlsmkGMQ6Zb3i9NPg5T7isZl5nvgdKC9wB3cbeDwSQfADnosb00Xu2ndgsb
+STRIPE_PUBLISHABLE_KEY=pk_live_REDACTED
 
 # Stripe Price IDs
 STRIPE_PRICE_ID_MONTHLY=price_ここに月額プランの価格IDを貼り付け

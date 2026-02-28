@@ -55,7 +55,7 @@
 
 3. **APIキーをコピー**
    - 表示されたAPIキーをコピーしてください
-   - 例: `AIzaSyA1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q`
+   - 例: `GOOGLE_MAPS_API_KEY_EXAMPLE`
 
 ### 5. 課金アカウントの設定（初回のみ）
 
@@ -76,7 +76,7 @@
 
 2. **APIキーを追加**
    ```env
-   GOOGLE_MAPS_API_KEY=AIzaSyA1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q
+   GOOGLE_MAPS_API_KEY=GOOGLE_MAPS_API_KEY_EXAMPLE
    ```
    - `AIzaSy...`の部分を、先ほどコピーしたAPIキーに置き換えてください
 

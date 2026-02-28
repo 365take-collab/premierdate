@@ -98,22 +98,32 @@ async function importTokyoCalendarData() {
   let successCount = 0
   let skipCount = 0
   let errorCount = 0
+  const casualDateCategory = purposeCategories.find((p) => p.name === 'カジュアルデート')
 
   for (let i = 0; i < restaurants.length; i += batchSize) {
     const batch = restaurants.slice(i, i + batchSize)
     console.log(`\n📦 バッチ ${Math.floor(i / batchSize) + 1}/${Math.ceil(restaurants.length / batchSize)} を処理中...`)
 
+    const existingRestaurants = await prisma.restaurants.findMany({
+      where: {
+        OR: batch.map((restaurant) => ({
+          name: restaurant.name,
+          area: restaurant.area,
+        })),
+      },
+      select: {
+        name: true,
+        area: true,
+      },
+    })
+    const existingKeys = new Set(
+      existingRestaurants.map((restaurant) => `${restaurant.name}@@${restaurant.area}`)
+    )
+
     for (const restaurantData of batch) {
       try {
         // 既存の店舗をチェック（名前とエリアで重複チェック）
-        const existing = await prisma.restaurants.findFirst({
-          where: {
-            name: restaurantData.name,
-            area: restaurantData.area,
-          },
-        })
-
-        if (existing) {
+        if (existingKeys.has(`${restaurantData.name}@@${restaurantData.area}`)) {
           skipCount++
           continue
         }
@@ -150,7 +160,6 @@ async function importTokyoCalendarData() {
         })
 
         // デフォルトで「カジュアルデート」の用途カテゴリを関連付け
-        const casualDateCategory = purposeCategories.find((p) => p.name === 'カジュアルデート')
         if (casualDateCategory) {
           await prisma.restaurant_purposes.create({
             data: {

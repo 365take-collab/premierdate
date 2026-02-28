@@ -6,6 +6,13 @@ import { prisma } from './prisma'
 import { PlanType } from '@prisma/client'
 import bcrypt from 'bcryptjs'
 
+const NEXTAUTH_SECRET = (() => {
+  if (process.env.NEXTAUTH_SECRET) {
+    return process.env.NEXTAUTH_SECRET;
+  }
+  throw new Error('NEXTAUTH_SECRET is required');
+})();
+
 export const authOptions: NextAuthOptions = {
   // PrismaアダプターはOAuth/Email認証用（Credentials認証では使用しない）
   // EmailProviderを使用する場合のみadapterが必要
@@ -175,6 +182,5 @@ export const authOptions: NextAuthOptions = {
       return session
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || 'fallback-secret-for-development',
+  secret: NEXTAUTH_SECRET,
 }
-

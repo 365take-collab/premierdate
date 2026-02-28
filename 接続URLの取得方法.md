@@ -16,11 +16,11 @@
 postgresql://postgres:[PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres
 ```
 
-**パスワード**: `dateguide202512`（既に設定済み）
+**パスワード**: `[YOUR-PASSWORD]`（既に設定済み）
 
 **例**:
 ```
-postgresql://postgres:dateguide202512@db.abcdefghijklmnop.supabase.co:5432/postgres
+postgresql://postgres:[YOUR-PASSWORD]@db.abcdefghijklmnop.supabase.co:5432/postgres
 ```
 
 **重要**: 

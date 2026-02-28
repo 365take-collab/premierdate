@@ -164,7 +164,7 @@ function LoginUtageContent() {
                 <div className="space-y-3 mt-6">
                   <button
                     onClick={() => router.push('/login')}
-                    className="w-full bg-[#d70035] text-white px-6 py-2 rounded-lg font-bold hover:bg-[#b8002e] transition"
+                    className="w-full bg-[#c9a050] text-white px-6 py-2 rounded-lg font-bold hover:bg-[#a88940] transition"
                   >
                     ログインページに戻る
                   </button>

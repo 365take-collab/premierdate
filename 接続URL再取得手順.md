@@ -40,7 +40,7 @@ postgresql://postgres:[YOUR-PASSWORD]@db.xxxxx.supabase.co:6543/postgres?pgbounc
 現在、`.env` ファイルに設定されているURL：
 
 ```
-postgresql://postgres:dateguide202512@db.alnqctmakkhlzwezfibj.supabase.co:5432/postgres
+postgresql://postgres:[YOUR-PASSWORD]@db.alnqctmakkhlzwezfibj.supabase.co:5432/postgres
 ```
 
 このURLが、Supabaseダッシュボードで表示される **「Direct connection」** のURIと一致しているか確認してください。
@@ -51,7 +51,7 @@ postgresql://postgres:dateguide202512@db.alnqctmakkhlzwezfibj.supabase.co:5432/p
 
 パスワードに特殊文字が含まれている場合は、URLエンコードが必要です。
 
-現在のパスワード: `dateguide202512`（特殊文字なし）→ エスケープ不要
+現在のパスワード: `[YOUR-PASSWORD]`（特殊文字なし）→ エスケープ不要
 
 もしパスワードに特殊文字（`@`, `:`, `/`, `%`, `#` など）が含まれる場合は、URLエンコードが必要です。
 

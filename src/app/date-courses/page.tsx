@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Header from '@/components/Header'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import ErrorMessage from '@/components/ErrorMessage'
@@ -97,12 +98,15 @@ export default function DateCoursesPage() {
               >
                 <div className="flex gap-6">
                   {/* 画像 */}
-                  <div className="w-32 h-32 bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
+                  <div className="relative w-32 h-32 bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
                     {course.restaurant.imageUrl ? (
-                      <img
+                      <Image
                         src={course.restaurant.imageUrl}
                         alt={course.restaurant.name}
-                        className="w-full h-full object-cover"
+                        fill
+                        sizes="128px"
+                        className="object-cover"
+                        unoptimized
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-gray-600">

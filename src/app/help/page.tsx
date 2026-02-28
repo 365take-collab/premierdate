@@ -7,9 +7,10 @@ import Footer from '@/components/Footer';
 import { ArrowLeft, HelpCircle, Search, Star, Lock, Heart, MessageSquare, ChevronDown, ChevronUp, Crown } from 'lucide-react';
 
 export default function HelpPage() {
-  const [openSection, setOpenSection] = useState<string | null>('search');
+  const [openSection, setOpenSection] = useState<string | null>(null);
 
   const toggleSection = (section: string) => {
+    // 同じセクションをクリックした場合は閉じる、違うセクションの場合は開く
     setOpenSection(openSection === section ? null : section);
   };
 
@@ -28,7 +29,7 @@ export default function HelpPage() {
 
         <div className="bg-gray-900 rounded-2xl border border-gray-800 p-8 sm:p-12">
           <div className="flex items-center mb-8">
-            <HelpCircle className="w-8 h-8 text-[#d70035] mr-4" />
+            <HelpCircle className="w-8 h-8 text-[#c9a050] mr-4" />
             <h1 className="text-3xl font-bold text-white">使い方ガイド</h1>
           </div>
 
@@ -39,7 +40,7 @@ export default function HelpPage() {
               className="w-full flex items-center justify-between p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-colors text-left"
             >
               <div className="flex items-center">
-                <Search className="w-5 h-5 text-[#d70035] mr-3" />
+                <Search className="w-5 h-5 text-[#c9a050] mr-3" />
                 <span className="text-lg font-semibold text-white">検索方法</span>
               </div>
               {openSection === 'search' ? (
@@ -52,7 +53,7 @@ export default function HelpPage() {
               <div className="mt-4 p-6 bg-gray-800/50 rounded-xl">
                 <ol className="space-y-4 text-gray-300">
                   <li className="flex items-start">
-                    <span className="flex-shrink-0 w-6 h-6 bg-[#d70035] rounded-full flex items-center justify-center text-white font-bold mr-3 mt-0.5">
+                    <span className="flex-shrink-0 w-6 h-6 bg-[#c9a050] rounded-full flex items-center justify-center text-white font-bold mr-3 mt-0.5">
                       1
                     </span>
                     <div>
@@ -61,7 +62,7 @@ export default function HelpPage() {
                     </div>
                   </li>
                   <li className="flex items-start">
-                    <span className="flex-shrink-0 w-6 h-6 bg-[#d70035] rounded-full flex items-center justify-center text-white font-bold mr-3 mt-0.5">
+                    <span className="flex-shrink-0 w-6 h-6 bg-[#c9a050] rounded-full flex items-center justify-center text-white font-bold mr-3 mt-0.5">
                       2
                     </span>
                     <div>
@@ -70,7 +71,7 @@ export default function HelpPage() {
                     </div>
                   </li>
                   <li className="flex items-start">
-                    <span className="flex-shrink-0 w-6 h-6 bg-[#d70035] rounded-full flex items-center justify-center text-white font-bold mr-3 mt-0.5">
+                    <span className="flex-shrink-0 w-6 h-6 bg-[#c9a050] rounded-full flex items-center justify-center text-white font-bold mr-3 mt-0.5">
                       3
                     </span>
                     <div>
@@ -90,7 +91,7 @@ export default function HelpPage() {
               className="w-full flex items-center justify-between p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-colors text-left"
             >
               <div className="flex items-center">
-                <Lock className="w-5 h-5 text-[#d70035] mr-3" />
+                <Lock className="w-5 h-5 text-[#c9a050] mr-3" />
                 <span className="text-lg font-semibold text-white">無料機能と有料機能</span>
               </div>
               {openSection === 'free-premium' ? (
@@ -143,7 +144,7 @@ export default function HelpPage() {
               className="w-full flex items-center justify-between p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-colors text-left"
             >
               <div className="flex items-center">
-                <Heart className="w-5 h-5 text-[#d70035] mr-3" />
+                <Heart className="w-5 h-5 text-[#c9a050] mr-3" />
                 <span className="text-lg font-semibold text-white">お気に入りとレビュー</span>
               </div>
               {openSection === 'favorites-reviews' ? (
@@ -203,7 +204,7 @@ export default function HelpPage() {
               className="w-full flex items-center justify-between p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-colors text-left"
             >
               <div className="flex items-center">
-                <Star className="w-5 h-5 text-[#d70035] mr-3" />
+                <Star className="w-5 h-5 text-[#c9a050] mr-3" />
                 <span className="text-lg font-semibold text-white">ランキング機能</span>
               </div>
               {openSection === 'ranking' ? (
@@ -242,7 +243,7 @@ export default function HelpPage() {
               className="w-full flex items-center justify-between p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-colors text-left"
             >
               <div className="flex items-center">
-                <HelpCircle className="w-5 h-5 text-[#d70035] mr-3" />
+                <HelpCircle className="w-5 h-5 text-[#c9a050] mr-3" />
                 <span className="text-lg font-semibold text-white">よくある質問</span>
               </div>
               {openSection === 'faq' ? (

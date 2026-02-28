@@ -30,6 +30,7 @@ const steps: OnboardingStep[] = [
 export default function OnboardingModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
+  const [dontShowAgain, setDontShowAgain] = useState(false);
 
   useEffect(() => {
     // 初回訪問かチェック
@@ -41,7 +42,12 @@ export default function OnboardingModal() {
 
   const handleClose = () => {
     setIsOpen(false);
-    localStorage.setItem('premier-date-hasSeenOnboarding', 'true');
+    if (dontShowAgain) {
+      localStorage.setItem('premier-date-hasSeenOnboarding', 'true');
+    } else {
+      // チェックされていない場合は、localStorageを削除して次回も表示されるようにする
+      localStorage.removeItem('premier-date-hasSeenOnboarding');
+    }
   };
 
   const handleNext = () => {
@@ -59,7 +65,13 @@ export default function OnboardingModal() {
   };
 
   const handleSkip = () => {
-    handleClose();
+    setIsOpen(false);
+    if (dontShowAgain) {
+      localStorage.setItem('premier-date-hasSeenOnboarding', 'true');
+    } else {
+      // チェックされていない場合は、localStorageを削除して次回も表示されるようにする
+      localStorage.removeItem('premier-date-hasSeenOnboarding');
+    }
   };
 
   if (!isOpen) return null;
@@ -90,7 +102,7 @@ export default function OnboardingModal() {
                 <div
                   key={index}
                   className={`h-1 flex-1 rounded ${
-                    index <= currentStep ? 'bg-[#d70035]' : 'bg-gray-700'
+                    index <= currentStep ? 'bg-[#c9a050]' : 'bg-gray-700'
                   }`}
                 />
               ))}
@@ -105,12 +117,25 @@ export default function OnboardingModal() {
         </div>
 
         <div className="flex items-center justify-between">
-          <button
-            onClick={handleSkip}
-            className="text-gray-400 hover:text-white transition-colors text-sm"
-          >
-            スキップ
-          </button>
+          <div className="flex flex-col gap-2">
+            <button
+              onClick={handleSkip}
+              className="text-gray-400 hover:text-white transition-colors text-sm text-left"
+            >
+              スキップ
+            </button>
+            <label className="flex items-center gap-2 cursor-pointer group">
+              <input
+                type="checkbox"
+                checked={dontShowAgain}
+                onChange={(e) => setDontShowAgain(e.target.checked)}
+                className="w-4 h-4 rounded border-gray-600 bg-gray-800 text-[#c9a050] focus:ring-2 focus:ring-[#c9a050] focus:ring-offset-2 focus:ring-offset-gray-900 cursor-pointer"
+              />
+              <span className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                今後表示しない
+              </span>
+            </label>
+          </div>
 
           <div className="flex items-center gap-4">
             {currentStep > 0 && (
@@ -125,7 +150,7 @@ export default function OnboardingModal() {
             
             <button
               onClick={handleNext}
-              className="flex items-center px-6 py-2 bg-[#d70035] text-white rounded-lg hover:bg-[#b8002e] transition-colors font-medium"
+              className="flex items-center px-6 py-2 bg-[#c9a050] text-white rounded-lg hover:bg-[#a88940] transition-colors font-medium"
             >
               {currentStep === steps.length - 1 ? (
                 <>

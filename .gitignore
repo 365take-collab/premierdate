@@ -23,10 +23,24 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+debug-search.png
+scrape_log.txt
+scrape_v2_log.txt
+restaurants.json
+seat_results.json
+test_famous.json
+test_famous_results.json
+test_famous_seat_results.json
+test_restaurants.json
+test_results.json
+test_v2_results.json
+scripts/runpod/restaurants.json
 
 # local env files
 .env*.local
 .env
+.env.*
+!.env.example
 
 # vercel
 .vercel

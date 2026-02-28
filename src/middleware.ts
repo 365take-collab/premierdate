@@ -38,7 +38,7 @@ function getAccessDeniedHTML(message: string, showUtageOption: boolean = true, m
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: linear-gradient(135deg, #d70035 0%, #b8002e 100%);
+      background: linear-gradient(135deg, #c9a050 0%, #a88940 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -99,12 +99,12 @@ function getAccessDeniedHTML(message: string, showUtageOption: boolean = true, m
       content: "✓";
       position: absolute;
       left: 0;
-      color: #d70035;
+      color: #c9a050;
       font-weight: bold;
     }
     .button {
       display: inline-block;
-      background: linear-gradient(135deg, #d70035 0%, #b8002e 100%);
+      background: linear-gradient(135deg, #c9a050 0%, #a88940 100%);
       color: white;
       padding: 14px 32px;
       border-radius: 8px;

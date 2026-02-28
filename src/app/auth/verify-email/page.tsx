@@ -97,7 +97,7 @@ function VerifyEmailContent() {
                 <p className="text-gray-400 mb-6">{message}</p>
                 <button
                   onClick={() => router.push('/login')}
-                  className="bg-[#d70035] text-white px-6 py-2 rounded-lg font-bold hover:bg-[#b8002e] transition"
+                  className="bg-[#c9a050] text-white px-6 py-2 rounded-lg font-bold hover:bg-[#a88940] transition"
                 >
                   ログインページに戻る
                 </button>
