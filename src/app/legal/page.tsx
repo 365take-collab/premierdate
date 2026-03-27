@@ -12,23 +12,21 @@ export default function LegalPage() {
         <div className="space-y-8 text-gray-300">
           <section>
             <h2 className="text-2xl font-bold mb-4 text-white">事業者名</h2>
-            <p className="text-gray-400">プレミアデート運営事務局（川村健志）</p>
+            <p className="text-gray-400">合同会社LaunchX</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4 text-white">所在地</h2>
-            <p className="text-gray-400">〒160-0022<br />東京都新宿区新宿1-36-2<br />新宿第七葉山ビル</p>
+            <p className="text-gray-400">〒150-0043<br />東京都渋谷区道玄坂1丁目10番8号渋谷道玄坂東急ビル2F-C</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4 text-white">電話番号</h2>
-            <p className="text-gray-400 mb-2">お問い合わせはメールでの対応を推奨しております。<br />
+            <p className="text-gray-400 mb-2">050-1793-9106<br />
             メールアドレス: <a href="mailto:info@sendright.jp" className="text-blue-400 hover:underline">info@sendright.jp</a><br />
             返信期間: 通常2営業日以内</p>
             <p className="text-gray-500 text-sm mt-2">
-              ※ 電話でのお問い合わせは受け付けておりません。<br />
-              ※ お問い合わせはメールにてお願いいたします。<br />
-              ※ 電話番号が必要な場合は、メールにてお問い合わせください。遅滞なく開示いたします。
+              ※ お問い合わせはメールにてお願いいたします。
             </p>
           </section>
 

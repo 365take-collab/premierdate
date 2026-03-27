@@ -94,9 +94,9 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl font-bold mb-4 text-white">4. 決済情報の取り扱い</h2>
             <p className="text-gray-400 mb-3 leading-relaxed">
-              当サービスでは、サブスクリプション契約の決済処理について、Stripe（ストライプ）を使用しています。
-              クレジットカード情報などの決済情報は、当サービスでは保存せず、Stripeが安全に管理しています。
-              決済情報の取り扱いについては、Stripeのプライバシーポリシーをご確認ください。
+              当サービスでは、サブスクリプション契約の決済処理について、外部決済事業者（PCI DSS準拠）を使用しています。
+              クレジットカード情報などの決済情報は、当サービスでは保存せず、外部決済事業者（PCI DSS準拠）が安全に管理しています。
+              決済情報の取り扱いについては、外部決済事業者（PCI DSS準拠）のプライバシーポリシーをご確認ください。
             </p>
           </section>
 

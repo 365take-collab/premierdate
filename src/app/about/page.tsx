@@ -30,15 +30,15 @@ export default function AboutPage() {
               <dl className="space-y-4">
                 <div>
                   <dt className="text-white font-semibold mb-1">事業者名</dt>
-                  <dd className="text-gray-400">プレミアデート運営事務局（川村健志）</dd>
+                  <dd className="text-gray-400">合同会社LaunchX</dd>
                 </div>
                 <div>
                   <dt className="text-white font-semibold mb-1">所在地</dt>
-                  <dd className="text-gray-400">〒160-0022<br />東京都新宿区新宿1-36-2<br />新宿第七葉山ビル</dd>
+                  <dd className="text-gray-400">〒150-0043<br />東京都渋谷区道玄坂1丁目10番8号渋谷道玄坂東急ビル2F-C</dd>
                 </div>
                 <div>
                   <dt className="text-white font-semibold mb-1">電話番号</dt>
-                  <dd className="text-gray-400">お問い合わせはメールでの対応を推奨しております</dd>
+                  <dd className="text-gray-400">050-1793-9106（お問い合わせはメールにてお願いいたします）</dd>
                 </div>
                 <div>
                   <dt className="text-white font-semibold mb-1">メールアドレス</dt>
