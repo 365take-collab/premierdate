@@ -7,6 +7,10 @@ import crypto from 'crypto'
 export async function POST(request: NextRequest) {
   try {
     const { email, token, password } = await request.json()
+    const genericEmailResponse = {
+      success: true,
+      message: 'パスワード設定リンクを送信しました',
+    }
 
     // トークン検証モード
     if (token && password) {
@@ -62,10 +66,7 @@ export async function POST(request: NextRequest) {
       })
 
       if (!user) {
-        return NextResponse.json(
-          { error: 'ユーザーが見つかりません' },
-          { status: 404 }
-        )
+        return NextResponse.json(genericEmailResponse)
       }
 
       // トークンを生成
@@ -92,8 +93,7 @@ export async function POST(request: NextRequest) {
       // await sendEmail(email, 'パスワード設定', `パスワード設定はこちら: ${resetUrl}`)
 
       return NextResponse.json({
-        success: true,
-        message: 'パスワード設定リンクを送信しました',
+        ...genericEmailResponse,
         // 開発用：トークンを返す（本番では削除）
         token: process.env.NODE_ENV === 'development' ? token : undefined,
       })
